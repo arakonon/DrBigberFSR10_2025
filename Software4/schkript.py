@@ -45,7 +45,8 @@ bildAnmerkung = pygame.image.load('anmerkung.png')
 
 # Fenstergröße festlegen
 WIDTH, HEIGHT = 1280, 720
-win = pygame.display.set_mode((WIDTH, HEIGHT))#,pygame.FULLSCREEN)
+screen = pygame.display.set_mode((WIDTH, HEIGHT), pygame.RESIZABLE)
+win = pygame.Surface((WIDTH, HEIGHT))
 pygame.display.set_caption("Dr. Bigber")
 win.blit(bildBackfull,(0,0))
 
@@ -169,6 +170,12 @@ while running:
     
     
     
+    win_w, win_h = screen.get_size()
+    scale = min(win_w / WIDTH, win_h / HEIGHT)
+    scaled_w, scaled_h = int(WIDTH * scale), int(HEIGHT * scale)
+    scaled_surf = pygame.transform.smoothscale(win, (scaled_w, scaled_h))
+    screen.fill((0, 0, 0))
+    screen.blit(scaled_surf, ((win_w - scaled_w) // 2, (win_h - scaled_h) // 2))
     pygame.display.update()  # Bildschirm aktualisieren
     time.sleep(0.035)
                     
