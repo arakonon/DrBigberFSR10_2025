@@ -43,9 +43,10 @@ bildFaceSad = pygame.image.load('faceSad.png')
 bildAnmerkung = pygame.image.load('anmerkung.png')
 
 
-# Fenstergröße festlegen
-WIDTH, HEIGHT = 1280, 720
-screen = pygame.display.set_mode((WIDTH, HEIGHT), pygame.RESIZABLE)
+# Virtuelle Zeichenfläche (Design-Auflösung, an der alle Koordinaten ausgerichtet sind)
+WIDTH, HEIGHT = 1920, 1080
+# Echte Fenstergröße — beim Start etwas kleiner, vom Nutzer frei skalierbar
+screen = pygame.display.set_mode((1280, 720), pygame.RESIZABLE)
 win = pygame.Surface((WIDTH, HEIGHT))
 pygame.display.set_caption("Dr. Bigber")
 win.blit(bildBackfull,(0,0))
